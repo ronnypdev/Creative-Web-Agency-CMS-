@@ -37,6 +37,26 @@ To do so, follow these steps:
 
 To build and serve the template in production mode, run `pnpm build && pnpm start`.
 
+## Frontend style guide
+
+The [public-site stylesheet](src/app/_frontend/styles.css) defines the shared colors, typography, spacing, and controls for routes under `_frontend`.
+
+| Element | Size     | Typical use                        |
+| ------- | -------- | ---------------------------------- |
+| `h1`    | 40–64 px | Page title                         |
+| `h2`    | 32–64 px | Major section title                |
+| `h3`    | 24–32 px | Subsection title                   |
+| `h4`    | 20 px    | Component title                    |
+| `h5`    | 16 px    | Card heading or compact subheading |
+| `h6`    | 14 px    | Small nested heading               |
+
+Choose heading levels by document outline. Geist is the default. Apply `.text-service-title` for the Open Sans treatment used by the service category titles, and `.text-display` for large figures such as statistics. The fonts are served locally and their licenses are in the [fonts directory](src/app/_frontend/fonts).
+
+- Use `--color-background` for the white page canvas and `.surface` for cool-gray sections. Use `.text-muted` for secondary copy and `hr` for a thematic break.
+- Body copy is 16 px. Use `.text-lead` for 20 px introductory copy and `.text-small` for 14 px captions. Use the `--space-*` tokens for local gaps, `.container` for page gutters, and `.section` for section padding.
+- Links in copy are underlined by default. Use `.text-link` for an underlined action with the Figma arrow. Apply `.button` to prominent links or buttons, and add `.button-secondary` for the outlined variant.
+- Text inputs, selects, and textareas receive the base field styles automatically. Use `.field` to group a control with its linked label and `.field-label` for the label. Associate `.field-hint` or `.field-error` with the control using `aria-describedby`, and set `aria-invalid="true"` when the field has an error.
+
 ## How it works
 
 The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:

@@ -9,8 +9,8 @@ export const Route = createFileRoute('/_frontend/')({
 
 function HomePage() {
   return (
-    <div className="home" data-test="payload-ui-barrel-sentinel">
-      <div className="content">
+    <div className="home container" data-test="payload-ui-barrel-sentinel">
+      <main className="content">
         <picture>
           <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/main/packages/ui/src/assets/payload-favicon.svg" />
           <img
@@ -22,11 +22,11 @@ function HomePage() {
         </picture>
         <h1>Welcome to your new project.</h1>
         <div className="links">
-          <a className="admin" href="/admin" rel="noopener noreferrer" target="_blank">
+          <a className="button" href="/admin" rel="noopener noreferrer" target="_blank">
             Go to admin panel
           </a>
           <a
-            className="docs"
+            className="button button-secondary"
             href="https://payloadcms.com/docs"
             rel="noopener noreferrer"
             target="_blank"
@@ -34,11 +34,11 @@ function HomePage() {
             Documentation
           </a>
         </div>
-      </div>
-      <div className="footer">
+      </main>
+      <footer className="footer text-muted">
         <p>Update this page by editing</p>
-        <code className="codeLink">src/app/_frontend/index.tsx</code>
-      </div>
+        <code className="surface">src/app/_frontend/index.tsx</code>
+      </footer>
     </div>
   )
 }
