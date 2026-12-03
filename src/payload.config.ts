@@ -19,9 +19,6 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
-    components: {
-     Nav: '/components/Nav', // replaces the whole sidebar / mobile menu
-    },
   },
   collections: [Users, Media, Folders, Tags],
   editor: lexicalEditor(),
