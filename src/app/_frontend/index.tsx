@@ -1,4 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Nav, type NavProps } from './-header/Nav'
+
+const navigation = {
+  brand: 'StudioX',
+  links: [
+    { label: 'Work', url: '/work' },
+    { label: 'Services', url: '/services' },
+    { label: 'About', url: '/about' },
+    { label: 'Blog', url: '/blog' },
+    { label: 'Contact', url: '/contact' },
+  ],
+  signUp: { label: 'Sign up', url: '/signup' },
+} satisfies NavProps
 
 export const Route = createFileRoute('/_frontend/')({
   component: HomePage,
@@ -8,6 +21,17 @@ export const Route = createFileRoute('/_frontend/')({
 })
 
 function HomePage() {
+  return (
+    <>
+      <header className="container">
+        <Nav {...navigation} />
+      </header>
+      <StarterContent />
+    </>
+  )
+}
+
+function StarterContent() {
   return (
     <div className="home container" data-test="payload-ui-barrel-sentinel">
       <main className="content">
