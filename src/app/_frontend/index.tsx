@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { HeroContent } from './-header/HeroContent'
+import { defaultHeroImages, HeroImages } from './-header/HeroImages'
 import { Nav } from './-header/Nav'
 import { loadHome } from './-header/loadHome'
 
@@ -22,6 +23,7 @@ function HomePage() {
       </header>
       <main className="container" data-test="payload-ui-barrel-sentinel">
         <HeroContent {...hero} />
+        <HeroImages {...defaultHeroImages} />
       </main>
     </>
   )
