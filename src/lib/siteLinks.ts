@@ -12,3 +12,8 @@ export function getSiteLinkURL(value?: string | null) {
   }
 }
 
+export function getSiteLink(link?: { label?: string | null; url?: string | null } | null) {
+  const label = link?.label?.trim()
+  const url = getSiteLinkURL(link?.url)
+  return label && url ? { label, url } : undefined
+}
