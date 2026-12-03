@@ -1,26 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Nav, type NavProps } from './-header/Nav'
-
-const navigation = {
-  brand: 'StudioX',
-  links: [
-    { label: 'Work', url: '/work' },
-    { label: 'Services', url: '/services' },
-    { label: 'About', url: '/about' },
-    { label: 'Blog', url: '/blog' },
-    { label: 'Contact', url: '/contact' },
-  ],
-  signUp: { label: 'Sign up', url: '/signup' },
-} satisfies NavProps
+import { Nav } from './-header/Nav'
+import { loadHome } from './-header/loadHome'
 
 export const Route = createFileRoute('/_frontend/')({
   component: HomePage,
+  loader: () => loadHome(),
   head: () => ({
     meta: [{ title: 'Payload TanStack Blank Template' }],
   }),
 })
 
 function HomePage() {
+  const { navigation } = Route.useLoaderData()
+
   return (
     <>
       <header className="container">
