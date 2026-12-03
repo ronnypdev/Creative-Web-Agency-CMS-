@@ -341,6 +341,59 @@ body:has(> .site) {
   cursor: not-allowed;
 }
 
+/* Homepage navigation */
+.home-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2) clamp(var(--space-6), 7vw, 5.5rem);
+  padding-block: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.home-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+  overflow-wrap: anywhere;
+}
+
+.home-nav .home-nav-brand {
+  justify-self: start;
+  color: var(--color-text);
+}
+
+.home-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-nav :where(.home-nav-brand, .home-nav-links a):not(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+.site .home-nav .text-link {
+  gap: var(--space-2);
+}
+
+@media (max-width: 48rem) {
+  .home-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-nav-signup {
+    justify-self: start;
+  }
+
+  .home-nav-links {
+    gap: 0 var(--space-4);
+  }
+}
+
 /* Starter homepage */
 .site .home {
   display: grid;
