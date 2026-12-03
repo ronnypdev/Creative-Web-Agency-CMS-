@@ -14,7 +14,7 @@ export const Route = createFileRoute('/_frontend/')({
 })
 
 function HomePage() {
-  const { hero, navigation } = Route.useLoaderData()
+  const { hero, heroImages, navigation } = Route.useLoaderData()
 
   return (
     <>
@@ -23,7 +23,10 @@ function HomePage() {
       </header>
       <main className="container" data-test="payload-ui-barrel-sentinel">
         <HeroContent {...hero} />
-        <HeroImages {...defaultHeroImages} />
+        <HeroImages
+          left={heroImages.left ?? defaultHeroImages.left}
+          right={heroImages.right ?? defaultHeroImages.right}
+        />
       </main>
     </>
   )
