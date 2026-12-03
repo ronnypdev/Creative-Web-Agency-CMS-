@@ -533,6 +533,10 @@ export interface Home {
       url?: string | null;
     };
   };
+  heroImages?: {
+    leftImage?: (number | null) | Media;
+    rightImage?: (number | null) | Media;
+  };
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -579,6 +583,12 @@ export interface HomeSelect<T extends boolean = true> {
               label?: T;
               url?: T;
             };
+      };
+  heroImages?:
+    | T
+    | {
+        leftImage?: T;
+        rightImage?: T;
       };
   createdBy?: T;
   updatedBy?: T;

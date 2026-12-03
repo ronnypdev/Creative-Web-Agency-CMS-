@@ -46,5 +46,26 @@ export const Home: GlobalConfig = {
         },
       ],
     },
+    {
+      name: 'heroImages',
+      label: 'Hero images',
+      type: 'group',
+      fields: [
+        {
+          name: 'leftImage',
+          label: 'Left image',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: { mimeType: { like: 'image/' } },
+        },
+        {
+          name: 'rightImage',
+          label: 'Right image',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: { mimeType: { like: 'image/' } },
+        },
+      ],
+    },
   ],
 }
