@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 
-import { defaultNavigation } from '../../../globals/homeDefaults'
+import { defaultHero, defaultNavigation } from '../../../globals/homeDefaults'
 
 export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
   const [{ getPayload }, { default: config }] = await Promise.all([
@@ -13,8 +13,16 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
     draft: false,
     depth: 0,
     overrideAccess: false,
-    select: { navigation: true },
+    select: { navigation: true, hero: true },
   })
 
-  return { navigation: home.navigation ?? defaultNavigation }
+  const { hero } = home
+  const hasHeroCopy = [hero?.headline, hero?.body, hero?.cta?.label, hero?.cta?.url].some(
+    (value) => value != null,
+  )
+
+  return {
+    navigation: home.navigation ?? defaultNavigation,
+    hero: hero && hasHeroCopy ? hero : defaultHero,
+  }
 })

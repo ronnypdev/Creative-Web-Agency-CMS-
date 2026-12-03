@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { defaultHero } from '../../globals/homeDefaults'
 import { HeroContent } from './-header/HeroContent'
 import { Nav } from './-header/Nav'
 import { loadHome } from './-header/loadHome'
@@ -8,13 +7,13 @@ import { loadHome } from './-header/loadHome'
 export const Route = createFileRoute('/_frontend/')({
   component: HomePage,
   loader: () => loadHome(),
-  head: () => ({
-    meta: [{ title: defaultHero.headline.replace(/\s+/g, ' ') }],
+  head: ({ loaderData }) => ({
+    meta: [{ title: loaderData?.hero.headline?.replace(/\s+/g, ' ').trim() || 'StudioX' }],
   }),
 })
 
 function HomePage() {
-  const { navigation } = Route.useLoaderData()
+  const { hero, navigation } = Route.useLoaderData()
 
   return (
     <>
@@ -22,7 +21,7 @@ function HomePage() {
         <Nav {...navigation} />
       </header>
       <main className="container" data-test="payload-ui-barrel-sentinel">
-        <HeroContent {...defaultHero} />
+        <HeroContent {...hero} />
       </main>
     </>
   )
