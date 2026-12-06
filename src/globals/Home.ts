@@ -1,0 +1,71 @@
+import type { GlobalConfig } from 'payload'
+
+import { defaultHero, defaultNavigation } from './homeDefaults'
+import { homeLinkFields } from './homeLinkFields'
+
+export const Home: GlobalConfig = {
+  slug: 'home',
+  label: 'Home',
+  access: {
+    read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+    readVersions: ({ req }) => Boolean(req.user),
+    update: ({ req }) => Boolean(req.user),
+  },
+  versions: { drafts: true },
+  fields: [
+    {
+      name: 'navigation',
+      type: 'group',
+      fields: [
+        { name: 'brand', type: 'text', defaultValue: defaultNavigation.brand },
+        {
+          name: 'links',
+          type: 'array',
+          defaultValue: defaultNavigation.links,
+          fields: homeLinkFields(),
+        },
+        {
+          name: 'signUp',
+          label: 'Sign up',
+          type: 'group',
+          fields: homeLinkFields(defaultNavigation.signUp),
+        },
+      ],
+    },
+    {
+      name: 'hero',
+      type: 'group',
+      fields: [
+        { name: 'headline', type: 'textarea', defaultValue: defaultHero.headline },
+        { name: 'body', type: 'textarea', defaultValue: defaultHero.body },
+        {
+          name: 'cta',
+          label: 'Call to action',
+          type: 'group',
+          fields: homeLinkFields(defaultHero.cta),
+        },
+      ],
+    },
+    {
+      name: 'heroImages',
+      label: 'Hero images',
+      type: 'group',
+      fields: [
+        {
+          name: 'leftImage',
+          label: 'Left image',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: { mimeType: { like: 'image/' } },
+        },
+        {
+          name: 'rightImage',
+          label: 'Right image',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: { mimeType: { like: 'image/' } },
+        },
+      ],
+    },
+  ],
+}
