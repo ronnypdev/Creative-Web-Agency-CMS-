@@ -3,7 +3,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { HeroContent } from './-header/HeroContent'
 import { defaultHeroImages, HeroImages } from './-header/HeroImages'
 import { Nav } from './-header/Nav'
-import { loadHome } from './-header/loadHome'
+import { loadHome } from './-loadHome'
+import { SocialProof } from './-SocialProof'
 
 export const Route = createFileRoute('/_frontend/')({
   component: HomePage,
@@ -14,7 +15,7 @@ export const Route = createFileRoute('/_frontend/')({
 })
 
 function HomePage() {
-  const { hero, heroImages, navigation } = Route.useLoaderData()
+  const { hero, heroImages, navigation, socialProof } = Route.useLoaderData()
 
   return (
     <>
@@ -27,6 +28,7 @@ function HomePage() {
           left={heroImages.left ?? defaultHeroImages.left}
           right={heroImages.right ?? defaultHeroImages.right}
         />
+        <SocialProof {...socialProof} />
       </main>
     </>
   )

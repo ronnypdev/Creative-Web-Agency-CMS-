@@ -67,5 +67,35 @@ export const Home: GlobalConfig = {
         },
       ],
     },
+    {
+      name: 'socialProof',
+      label: 'Social proof',
+      type: 'group',
+      fields: [
+        {
+          name: 'caption',
+          type: 'text',
+          admin: { placeholder: 'Join 40+ companies already growing' },
+        },
+        {
+          name: 'partners',
+          type: 'array',
+          labels: { singular: 'Partner company', plural: 'Partner companies' },
+          admin: {
+            description: 'Publish Home to update the logos. An empty list hides this section.',
+          },
+          fields: [
+            { name: 'companyName', label: 'Company name', type: 'text', required: true },
+            {
+              name: 'logo',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+              filterOptions: { mimeType: { like: 'image/' } },
+            },
+          ],
+        },
+      ],
+    },
   ],
 }
