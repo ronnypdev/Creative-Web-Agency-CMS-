@@ -1,8 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 
-import { defaultHero, defaultNavigation } from '../../../globals/homeDefaults'
-import type { Media } from '../../../payload-types'
-import type { HeroImage } from './HeroImages'
+import { defaultHero, defaultNavigation } from '../../globals/homeDefaults'
+import type { Media } from '../../payload-types'
 
 export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
   const [{ getPayload }, { default: config }] = await Promise.all([
@@ -15,10 +14,10 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
     draft: false,
     depth: 1,
     overrideAccess: false,
-    select: { navigation: true, hero: true, heroImages: true },
+    select: { navigation: true, hero: true, heroImages: true, socialProof: true },
   })
 
-  const { hero } = home
+  const { hero, socialProof } = home
   const hasHeroCopy = [hero?.headline, hero?.body, hero?.cta?.label, hero?.cta?.url].some(
     (value) => value != null,
   )
@@ -27,13 +26,22 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
     navigation: home.navigation ?? defaultNavigation,
     hero: hero && hasHeroCopy ? hero : defaultHero,
     heroImages: {
-      left: getHeroImage(home.heroImages?.leftImage),
-      right: getHeroImage(home.heroImages?.rightImage),
+      left: getMediaImage(home.heroImages?.leftImage),
+      right: getMediaImage(home.heroImages?.rightImage),
+    },
+    socialProof: {
+      caption: socialProof?.caption?.trim(),
+      logos: (socialProof?.partners ?? []).flatMap(({ id, companyName, logo }) => {
+        const image = getMediaImage(logo)
+        const name = companyName?.trim()
+
+        return image && name ? [{ ...image, id, alt: name }] : []
+      }),
     },
   }
 })
 
-function getHeroImage(media: number | Media | null | undefined): HeroImage | null {
+function getMediaImage(media: number | Media | null | undefined) {
   if (!media || typeof media === 'number' || !media.url || !media.mimeType?.startsWith('image/')) {
     return null
   }

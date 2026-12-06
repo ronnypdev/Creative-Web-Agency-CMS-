@@ -537,6 +537,19 @@ export interface Home {
     leftImage?: (number | null) | Media;
     rightImage?: (number | null) | Media;
   };
+  socialProof?: {
+    caption?: string | null;
+    /**
+     * Publish Home to update the logos. An empty list hides this section.
+     */
+    partners?:
+      | {
+          companyName: string;
+          logo: number | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -589,6 +602,18 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         leftImage?: T;
         rightImage?: T;
+      };
+  socialProof?:
+    | T
+    | {
+        caption?: T;
+        partners?:
+          | T
+          | {
+              companyName?: T;
+              logo?: T;
+              id?: T;
+            };
       };
   createdBy?: T;
   updatedBy?: T;
