@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { AboutIntro } from './-AboutIntro'
+import { About } from './-About'
 import { HeroContent } from './-header/HeroContent'
 import { defaultHeroImages, HeroImages } from './-header/HeroImages'
 import { Nav } from './-header/Nav'
@@ -32,7 +32,7 @@ function HomePage() {
           />
           <SocialProof {...socialProof} />
         </div>
-        <AboutIntro {...about} />
+        <About {...about} />
       </main>
     </>
   )

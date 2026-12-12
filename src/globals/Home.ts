@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { defaultAbout, defaultHero, defaultNavigation } from './homeDefaults'
+import { defaultAbout, defaultAboutStats, defaultHero, defaultNavigation } from './homeDefaults'
 import { homeLinkFields } from './homeLinkFields'
 
 export const Home: GlobalConfig = {
@@ -104,6 +104,20 @@ export const Home: GlobalConfig = {
       fields: [
         { name: 'title', type: 'text', defaultValue: defaultAbout.title },
         { name: 'blurb', type: 'textarea', defaultValue: defaultAbout.blurb },
+        {
+          name: 'stats',
+          label: 'Statistics',
+          type: 'array',
+          defaultValue: defaultAboutStats,
+          admin: {
+            description: 'The homepage shows the default statistics when this list is empty.',
+          },
+          fields: [
+            { name: 'value', type: 'text', required: true },
+            { name: 'label', type: 'text', required: true },
+            { name: 'description', type: 'text', required: true },
+          ],
+        },
       ],
     },
   ],

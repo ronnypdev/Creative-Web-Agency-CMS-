@@ -553,6 +553,17 @@ export interface Home {
   about?: {
     title?: string | null;
     blurb?: string | null;
+    /**
+     * The homepage shows the default statistics when this list is empty.
+     */
+    stats?:
+      | {
+          value: string;
+          label: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   createdBy?: {
     relationTo: 'users';
@@ -624,6 +635,14 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         title?: T;
         blurb?: T;
+        stats?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              description?: T;
+              id?: T;
+            };
       };
   createdBy?: T;
   updatedBy?: T;

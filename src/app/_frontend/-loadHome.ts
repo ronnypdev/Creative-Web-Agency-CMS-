@@ -1,6 +1,11 @@
 import { createServerFn } from '@tanstack/react-start'
 
-import { defaultAbout, defaultHero, defaultNavigation } from '../../globals/homeDefaults'
+import {
+  defaultAbout,
+  defaultAboutStats,
+  defaultHero,
+  defaultNavigation,
+} from '../../globals/homeDefaults'
 import type { Media } from '../../payload-types'
 
 export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
@@ -18,6 +23,12 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
   })
 
   const { about, hero, socialProof } = home
+  const stats = (about?.stats ?? []).flatMap((stat) => {
+    const value = stat.value?.trim()
+    const label = stat.label?.trim()
+    const description = stat.description?.trim()
+    return value && label && description ? [{ value, label, description }] : []
+  })
   const hasHeroCopy = [hero?.headline, hero?.body, hero?.cta?.label, hero?.cta?.url].some(
     (value) => value != null,
   )
@@ -41,6 +52,7 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
     about: {
       title: about?.title?.trim() || defaultAbout.title,
       blurb: about?.blurb?.trim() || defaultAbout.blurb,
+      stats: stats.length ? stats : defaultAboutStats,
     },
   }
 })

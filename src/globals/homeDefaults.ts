@@ -27,3 +27,10 @@ export const defaultAbout = {
     'results that exceed expectations.',
   ].join('\n'),
 }
+
+export const defaultAboutStats = [
+  { value: '10', label: 'Year', description: 'In the digital design industry' },
+  { value: '24+', label: 'Country', description: 'Work across around the world' },
+  { value: '90+', label: 'Project', description: 'With satisfaction from customer' },
+  { value: '36', label: 'People', description: 'Talent on the team' },
+]
