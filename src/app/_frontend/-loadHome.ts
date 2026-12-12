@@ -53,6 +53,8 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
       title: about?.title?.trim() || defaultAbout.title,
       blurb: about?.blurb?.trim() || defaultAbout.blurb,
       stats: stats.length ? stats : defaultAboutStats,
+      image: getMediaImage(about?.image),
+      cta: about?.cta,
     },
   }
 })

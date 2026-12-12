@@ -118,6 +118,22 @@ export const Home: GlobalConfig = {
             { name: 'description', type: 'text', required: true },
           ],
         },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: { mimeType: { like: 'image/' } },
+          admin: {
+            description: 'The homepage uses the default artwork when no image is selected.',
+          },
+        },
+        {
+          name: 'cta',
+          label: 'More About Us link',
+          type: 'group',
+          admin: { description: 'Add a destination to show the link on the homepage.' },
+          fields: homeLinkFields({ label: 'More About Us', url: '' }),
+        },
       ],
     },
   ],

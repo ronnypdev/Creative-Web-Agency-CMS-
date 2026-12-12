@@ -564,6 +564,17 @@ export interface Home {
           id?: string | null;
         }[]
       | null;
+    /**
+     * The homepage uses the default artwork when no image is selected.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Add a destination to show the link on the homepage.
+     */
+    cta?: {
+      label?: string | null;
+      url?: string | null;
+    };
   };
   createdBy?: {
     relationTo: 'users';
@@ -642,6 +653,13 @@ export interface HomeSelect<T extends boolean = true> {
               label?: T;
               description?: T;
               id?: T;
+            };
+        image?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              url?: T;
             };
       };
   createdBy?: T;
