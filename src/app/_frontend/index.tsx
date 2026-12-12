@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { AboutIntro } from './-AboutIntro'
 import { HeroContent } from './-header/HeroContent'
 import { defaultHeroImages, HeroImages } from './-header/HeroImages'
 import { Nav } from './-header/Nav'
@@ -22,13 +23,16 @@ function HomePage() {
       <header className="container">
         <Nav {...navigation} />
       </header>
-      <main className="container" data-test="payload-ui-barrel-sentinel">
-        <HeroContent {...hero} />
-        <HeroImages
-          left={heroImages.left ?? defaultHeroImages.left}
-          right={heroImages.right ?? defaultHeroImages.right}
-        />
-        <SocialProof {...socialProof} />
+      <main data-test="payload-ui-barrel-sentinel">
+        <div className="container">
+          <HeroContent {...hero} />
+          <HeroImages
+            left={heroImages.left ?? defaultHeroImages.left}
+            right={heroImages.right ?? defaultHeroImages.right}
+          />
+          <SocialProof {...socialProof} />
+        </div>
+        <AboutIntro />
       </main>
     </>
   )
