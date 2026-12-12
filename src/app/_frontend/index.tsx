@@ -16,7 +16,7 @@ export const Route = createFileRoute('/_frontend/')({
 })
 
 function HomePage() {
-  const { hero, heroImages, navigation, socialProof } = Route.useLoaderData()
+  const { about, hero, heroImages, navigation, socialProof } = Route.useLoaderData()
 
   return (
     <>
@@ -32,7 +32,7 @@ function HomePage() {
           />
           <SocialProof {...socialProof} />
         </div>
-        <AboutIntro />
+        <AboutIntro {...about} />
       </main>
     </>
   )

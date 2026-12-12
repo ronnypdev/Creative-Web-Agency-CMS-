@@ -494,6 +494,8 @@ body:has(> .site) {
 .home-about-intro p {
   max-inline-size: 26rem;
   padding-block-start: var(--space-2);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
 @media (max-width: 48rem) {
@@ -504,9 +506,6 @@ body:has(> .site) {
 
   .home-about-intro p {
     padding-block-start: 0;
-  }
-
-  .home-about-intro br {
-    display: none;
+    white-space: normal;
   }
 }

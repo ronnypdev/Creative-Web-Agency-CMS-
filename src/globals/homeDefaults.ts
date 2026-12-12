@@ -19,3 +19,11 @@ export const defaultHero = {
   ].join('\n'),
   cta: { label: 'Let’s Work Together', url: '/contact' },
 }
+
+export const defaultAbout = {
+  title: 'Who We Are Crafting Our Success',
+  blurb: [
+    'Founded in 2014, Agenius has grown into a global leader in digital services. With over 90+ successful projects completed, we’ve proven our ability to deliver',
+    'results that exceed expectations.',
+  ].join('\n'),
+}

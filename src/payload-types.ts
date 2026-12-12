@@ -550,6 +550,10 @@ export interface Home {
         }[]
       | null;
   };
+  about?: {
+    title?: string | null;
+    blurb?: string | null;
+  };
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -614,6 +618,12 @@ export interface HomeSelect<T extends boolean = true> {
               logo?: T;
               id?: T;
             };
+      };
+  about?:
+    | T
+    | {
+        title?: T;
+        blurb?: T;
       };
   createdBy?: T;
   updatedBy?: T;

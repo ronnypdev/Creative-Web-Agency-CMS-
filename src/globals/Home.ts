@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { defaultHero, defaultNavigation } from './homeDefaults'
+import { defaultAbout, defaultHero, defaultNavigation } from './homeDefaults'
 import { homeLinkFields } from './homeLinkFields'
 
 export const Home: GlobalConfig = {
@@ -95,6 +95,15 @@ export const Home: GlobalConfig = {
             },
           ],
         },
+      ],
+    },
+    {
+      name: 'about',
+      label: 'Who are we',
+      type: 'group',
+      fields: [
+        { name: 'title', type: 'text', defaultValue: defaultAbout.title },
+        { name: 'blurb', type: 'textarea', defaultValue: defaultAbout.blurb },
       ],
     },
   ],
