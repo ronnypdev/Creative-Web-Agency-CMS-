@@ -550,6 +550,32 @@ export interface Home {
         }[]
       | null;
   };
+  about?: {
+    title?: string | null;
+    blurb?: string | null;
+    /**
+     * The homepage shows the default statistics when this list is empty.
+     */
+    stats?:
+      | {
+          value: string;
+          label: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The homepage uses the default artwork when no image is selected.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Add a destination to show the link on the homepage.
+     */
+    cta?: {
+      label?: string | null;
+      url?: string | null;
+    };
+  };
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -613,6 +639,27 @@ export interface HomeSelect<T extends boolean = true> {
               companyName?: T;
               logo?: T;
               id?: T;
+            };
+      };
+  about?:
+    | T
+    | {
+        title?: T;
+        blurb?: T;
+        stats?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              description?: T;
+              id?: T;
+            };
+        image?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              url?: T;
             };
       };
   createdBy?: T;

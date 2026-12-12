@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { defaultHero, defaultNavigation } from './homeDefaults'
+import { defaultAbout, defaultAboutStats, defaultHero, defaultNavigation } from './homeDefaults'
 import { homeLinkFields } from './homeLinkFields'
 
 export const Home: GlobalConfig = {
@@ -94,6 +94,45 @@ export const Home: GlobalConfig = {
               filterOptions: { mimeType: { like: 'image/' } },
             },
           ],
+        },
+      ],
+    },
+    {
+      name: 'about',
+      label: 'Who are we',
+      type: 'group',
+      fields: [
+        { name: 'title', type: 'text', defaultValue: defaultAbout.title },
+        { name: 'blurb', type: 'textarea', defaultValue: defaultAbout.blurb },
+        {
+          name: 'stats',
+          label: 'Statistics',
+          type: 'array',
+          defaultValue: defaultAboutStats,
+          admin: {
+            description: 'The homepage shows the default statistics when this list is empty.',
+          },
+          fields: [
+            { name: 'value', type: 'text', required: true },
+            { name: 'label', type: 'text', required: true },
+            { name: 'description', type: 'text', required: true },
+          ],
+        },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: { mimeType: { like: 'image/' } },
+          admin: {
+            description: 'The homepage uses the default artwork when no image is selected.',
+          },
+        },
+        {
+          name: 'cta',
+          label: 'More About Us link',
+          type: 'group',
+          admin: { description: 'Add a destination to show the link on the homepage.' },
+          fields: homeLinkFields({ label: 'More About Us', url: '' }),
         },
       ],
     },

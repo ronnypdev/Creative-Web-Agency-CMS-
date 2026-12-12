@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { About } from './-About'
 import { HeroContent } from './-header/HeroContent'
 import { defaultHeroImages, HeroImages } from './-header/HeroImages'
 import { Nav } from './-header/Nav'
@@ -15,20 +16,23 @@ export const Route = createFileRoute('/_frontend/')({
 })
 
 function HomePage() {
-  const { hero, heroImages, navigation, socialProof } = Route.useLoaderData()
+  const { about, hero, heroImages, navigation, socialProof } = Route.useLoaderData()
 
   return (
     <>
       <header className="container">
         <Nav {...navigation} />
       </header>
-      <main className="container" data-test="payload-ui-barrel-sentinel">
-        <HeroContent {...hero} />
-        <HeroImages
-          left={heroImages.left ?? defaultHeroImages.left}
-          right={heroImages.right ?? defaultHeroImages.right}
-        />
-        <SocialProof {...socialProof} />
+      <main data-test="payload-ui-barrel-sentinel">
+        <div className="container">
+          <HeroContent {...hero} />
+          <HeroImages
+            left={heroImages.left ?? defaultHeroImages.left}
+            right={heroImages.right ?? defaultHeroImages.right}
+          />
+          <SocialProof {...socialProof} />
+        </div>
+        <About {...about} />
       </main>
     </>
   )

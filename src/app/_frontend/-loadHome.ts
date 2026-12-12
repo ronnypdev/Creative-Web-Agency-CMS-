@@ -1,6 +1,11 @@
 import { createServerFn } from '@tanstack/react-start'
 
-import { defaultHero, defaultNavigation } from '../../globals/homeDefaults'
+import {
+  defaultAbout,
+  defaultAboutStats,
+  defaultHero,
+  defaultNavigation,
+} from '../../globals/homeDefaults'
 import type { Media } from '../../payload-types'
 
 export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
@@ -14,10 +19,16 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
     draft: false,
     depth: 1,
     overrideAccess: false,
-    select: { navigation: true, hero: true, heroImages: true, socialProof: true },
+    select: { navigation: true, hero: true, heroImages: true, socialProof: true, about: true },
   })
 
-  const { hero, socialProof } = home
+  const { about, hero, socialProof } = home
+  const stats = (about?.stats ?? []).flatMap((stat) => {
+    const value = stat.value?.trim()
+    const label = stat.label?.trim()
+    const description = stat.description?.trim()
+    return value && label && description ? [{ value, label, description }] : []
+  })
   const hasHeroCopy = [hero?.headline, hero?.body, hero?.cta?.label, hero?.cta?.url].some(
     (value) => value != null,
   )
@@ -37,6 +48,13 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
 
         return image && name ? [{ ...image, id, alt: name }] : []
       }),
+    },
+    about: {
+      title: about?.title?.trim() || defaultAbout.title,
+      blurb: about?.blurb?.trim() || defaultAbout.blurb,
+      stats: stats.length ? stats : defaultAboutStats,
+      image: getMediaImage(about?.image),
+      cta: about?.cta,
     },
   }
 })
