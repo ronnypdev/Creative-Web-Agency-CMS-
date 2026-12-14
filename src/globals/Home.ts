@@ -155,6 +155,20 @@ export const Home: GlobalConfig = {
           type: 'group',
           fields: homeLinkFields(defaultOurWork.cta),
         },
+        {
+          name: 'projects',
+          type: 'array',
+          admin: { description: 'Leave this list empty to show the four default projects.' },
+          fields: [
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+              filterOptions: { mimeType: { like: 'image/' } },
+            },
+          ],
+        },
       ],
     },
   ],

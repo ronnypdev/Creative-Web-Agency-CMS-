@@ -588,3 +588,53 @@ body:has(> .site) {
   margin-block-start: clamp(var(--space-6), 4.5vw, var(--space-16));
   overflow-wrap: anywhere;
 }
+
+.home-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-8), 6vw, 5.4375rem) var(--space-6);
+  margin: 1.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-work-art {
+  position: relative;
+  aspect-ratio: 628 / 412;
+  overflow: hidden;
+}
+
+.home-work-art img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The bundled artwork uses four crops from the Figma source sheets. */
+.home-work-art img.work-crop {
+  position: absolute;
+  inset: -1.52% auto auto -0.71%;
+  max-inline-size: none;
+  inline-size: 254.7%;
+  block-size: 304.77%;
+  object-fit: fill;
+}
+
+.home-work-art img.work-elevate {
+  inset-inline-start: -104.86%;
+  inline-size: 258.4%;
+}
+
+.home-work-art img.work-urbanfit {
+  inset: -103.21% auto auto -102.7%;
+}
+
+.home-work-art img.work-sphere {
+  inset-block-start: -103.21%;
+}
+
+@media (max-width: 48rem) {
+  .home-work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

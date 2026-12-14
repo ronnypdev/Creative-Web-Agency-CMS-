@@ -60,6 +60,10 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
     ourWork: {
       title: ourWork?.title?.trim() || defaultOurWork.title,
       blurb: ourWork?.blurb?.trim() || defaultOurWork.blurb,
+      projects: (ourWork?.projects ?? []).flatMap((project) => {
+        const image = getMediaImage(project.image)
+        return image ? [{ image }] : []
+      }),
       cta: ourWork?.cta ?? defaultOurWork.cta,
     },
     about: {

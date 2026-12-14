@@ -583,6 +583,15 @@ export interface Home {
       label?: string | null;
       url?: string | null;
     };
+    /**
+     * Leave this list empty to show the four default projects.
+     */
+    projects?:
+      | {
+          image: number | Media;
+          id?: string | null;
+        }[]
+      | null;
   };
   createdBy?: {
     relationTo: 'users';
@@ -680,6 +689,12 @@ export interface HomeSelect<T extends boolean = true> {
           | {
               label?: T;
               url?: T;
+            };
+        projects?:
+          | T
+          | {
+              image?: T;
+              id?: T;
             };
       };
   createdBy?: T;
