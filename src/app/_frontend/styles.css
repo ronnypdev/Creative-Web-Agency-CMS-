@@ -638,3 +638,18 @@ body:has(> .site) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.home-work-grid figure {
+  margin: 0;
+}
+
+.home-work-grid figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+  font-size: var(--text-lead);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-body);
+  overflow-wrap: anywhere;
+}

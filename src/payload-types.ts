@@ -589,6 +589,8 @@ export interface Home {
     projects?:
       | {
           image: number | Media;
+          title: string;
+          year: number;
           id?: string | null;
         }[]
       | null;
@@ -694,6 +696,8 @@ export interface HomeSelect<T extends boolean = true> {
           | T
           | {
               image?: T;
+              title?: T;
+              year?: T;
               id?: T;
             };
       };

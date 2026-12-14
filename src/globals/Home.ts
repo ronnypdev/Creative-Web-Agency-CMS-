@@ -167,6 +167,17 @@ export const Home: GlobalConfig = {
               required: true,
               filterOptions: { mimeType: { like: 'image/' } },
             },
+            { name: 'title', type: 'text', required: true },
+            {
+              name: 'year',
+              type: 'number',
+              required: true,
+              min: 1000,
+              max: 9999,
+              validate: (value: number | null | undefined) =>
+                (Number.isInteger(value) && value != null && value >= 1000 && value <= 9999) ||
+                'Enter a four-digit year.',
+            },
           ],
         },
       ],
