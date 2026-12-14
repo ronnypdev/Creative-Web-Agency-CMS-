@@ -5,6 +5,7 @@ import {
   defaultAboutStats,
   defaultHero,
   defaultNavigation,
+  defaultOurWork,
 } from '../../globals/homeDefaults'
 import type { Media } from '../../payload-types'
 
@@ -19,10 +20,17 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
     draft: false,
     depth: 1,
     overrideAccess: false,
-    select: { navigation: true, hero: true, heroImages: true, socialProof: true, about: true },
+    select: {
+      navigation: true,
+      hero: true,
+      heroImages: true,
+      socialProof: true,
+      about: true,
+      ourWork: true,
+    },
   })
 
-  const { about, hero, socialProof } = home
+  const { about, hero, ourWork, socialProof } = home
   const stats = (about?.stats ?? []).flatMap((stat) => {
     const value = stat.value?.trim()
     const label = stat.label?.trim()
@@ -48,6 +56,11 @@ export const loadHome = createServerFn({ method: 'GET' }).handler(async () => {
 
         return image && name ? [{ ...image, id, alt: name }] : []
       }),
+    },
+    ourWork: {
+      title: ourWork?.title?.trim() || defaultOurWork.title,
+      blurb: ourWork?.blurb?.trim() || defaultOurWork.blurb,
+      cta: ourWork?.cta ?? defaultOurWork.cta,
     },
     about: {
       title: about?.title?.trim() || defaultAbout.title,

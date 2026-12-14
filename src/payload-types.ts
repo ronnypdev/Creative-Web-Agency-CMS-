@@ -576,6 +576,14 @@ export interface Home {
       url?: string | null;
     };
   };
+  ourWork?: {
+    title?: string | null;
+    blurb?: string | null;
+    cta?: {
+      label?: string | null;
+      url?: string | null;
+    };
+  };
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -655,6 +663,18 @@ export interface HomeSelect<T extends boolean = true> {
               id?: T;
             };
         image?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+      };
+  ourWork?:
+    | T
+    | {
+        title?: T;
+        blurb?: T;
         cta?:
           | T
           | {

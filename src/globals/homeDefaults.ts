@@ -34,3 +34,13 @@ export const defaultAboutStats = [
   { value: '90+', label: 'Project', description: 'With satisfaction from customer' },
   { value: '36', label: 'People', description: 'Talent on the team' },
 ]
+
+export const defaultOurWork = {
+  title: 'Our Work Speaks Volumes',
+  blurb: [
+    'From concept to completion, each project is a testament to our dedication and creativity. We take pride in delivering',
+    'innovative solutions that elevate brands and',
+    'captivate audiences.',
+  ].join('\n'),
+  cta: { label: 'See more Works', url: '/work' },
+}

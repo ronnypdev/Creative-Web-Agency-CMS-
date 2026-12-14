@@ -582,3 +582,9 @@ body:has(> .site) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Homepage work */
+.home-work-intro .text-link {
+  margin-block-start: clamp(var(--space-6), 4.5vw, var(--space-16));
+  overflow-wrap: anywhere;
+}

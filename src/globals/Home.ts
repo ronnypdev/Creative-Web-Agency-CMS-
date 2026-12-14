@@ -1,6 +1,12 @@
 import type { GlobalConfig } from 'payload'
 
-import { defaultAbout, defaultAboutStats, defaultHero, defaultNavigation } from './homeDefaults'
+import {
+  defaultAbout,
+  defaultAboutStats,
+  defaultHero,
+  defaultNavigation,
+  defaultOurWork,
+} from './homeDefaults'
 import { homeLinkFields } from './homeLinkFields'
 
 export const Home: GlobalConfig = {
@@ -133,6 +139,21 @@ export const Home: GlobalConfig = {
           type: 'group',
           admin: { description: 'Add a destination to show the link on the homepage.' },
           fields: homeLinkFields({ label: 'More About Us', url: '' }),
+        },
+      ],
+    },
+    {
+      name: 'ourWork',
+      label: 'Our Work',
+      type: 'group',
+      fields: [
+        { name: 'title', type: 'text', defaultValue: defaultOurWork.title },
+        { name: 'blurb', type: 'textarea', defaultValue: defaultOurWork.blurb },
+        {
+          name: 'cta',
+          label: 'See more Works link',
+          type: 'group',
+          fields: homeLinkFields(defaultOurWork.cta),
         },
       ],
     },
