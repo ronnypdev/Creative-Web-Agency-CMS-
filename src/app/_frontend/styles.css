@@ -480,8 +480,9 @@ body:has(> .site) {
   object-fit: contain;
 }
 
-/* Homepage about */
-.home-about-intro {
+/* Homepage section intros */
+.home-about-intro,
+.home-work-intro {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--space-8);
@@ -491,13 +492,27 @@ body:has(> .site) {
   max-inline-size: 39.25rem;
 }
 
-.home-about-intro p {
-  max-inline-size: 26rem;
+.home-about-intro p,
+.home-work-intro p {
   padding-block-start: var(--space-2);
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
 
+.home-about-intro p {
+  max-inline-size: 26rem;
+}
+
+.home-work-intro h2 {
+  max-inline-size: 34.125rem;
+}
+
+.home-work-intro p {
+  max-inline-size: 30.5rem;
+  padding-block-start: 0.6875rem;
+}
+
+/* Homepage about */
 .home-about-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -549,12 +564,14 @@ body:has(> .site) {
 
 @media (max-width: 48rem) {
   .home-about-intro,
+  .home-work-intro,
   .home-about-details {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 
-  .home-about-intro p {
+  .home-about-intro p,
+  .home-work-intro p {
     padding-block-start: 0;
     white-space: normal;
   }

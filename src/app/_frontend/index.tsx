@@ -5,6 +5,7 @@ import { HeroContent } from './-header/HeroContent'
 import { defaultHeroImages, HeroImages } from './-header/HeroImages'
 import { Nav } from './-header/Nav'
 import { loadHome } from './-loadHome'
+import { OurWork } from './-OurWork'
 import { SocialProof } from './-SocialProof'
 
 export const Route = createFileRoute('/_frontend/')({
@@ -33,6 +34,7 @@ function HomePage() {
           <SocialProof {...socialProof} />
         </div>
         <About {...about} />
+        <OurWork />
       </main>
     </>
   )
