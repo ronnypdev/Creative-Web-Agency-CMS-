@@ -480,8 +480,9 @@ body:has(> .site) {
   object-fit: contain;
 }
 
-/* Homepage about */
-.home-about-intro {
+/* Homepage section intros */
+.home-about-intro,
+.home-work-intro {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--space-8);
@@ -491,13 +492,27 @@ body:has(> .site) {
   max-inline-size: 39.25rem;
 }
 
-.home-about-intro p {
-  max-inline-size: 26rem;
+.home-about-intro p,
+.home-work-intro p {
   padding-block-start: var(--space-2);
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
 
+.home-about-intro p {
+  max-inline-size: 26rem;
+}
+
+.home-work-intro h2 {
+  max-inline-size: 34.125rem;
+}
+
+.home-work-intro p {
+  max-inline-size: 30.5rem;
+  padding-block-start: 0.6875rem;
+}
+
+/* Homepage about */
 .home-about-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -549,12 +564,14 @@ body:has(> .site) {
 
 @media (max-width: 48rem) {
   .home-about-intro,
+  .home-work-intro,
   .home-about-details {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 
-  .home-about-intro p {
+  .home-about-intro p,
+  .home-work-intro p {
     padding-block-start: 0;
     white-space: normal;
   }
@@ -564,4 +581,75 @@ body:has(> .site) {
   .home-about-stats {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Homepage work */
+.home-work-intro .text-link {
+  margin-block-start: clamp(var(--space-6), 4.5vw, var(--space-16));
+  overflow-wrap: anywhere;
+}
+
+.home-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-8), 6vw, 5.4375rem) var(--space-6);
+  margin: 1.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-work-art {
+  position: relative;
+  aspect-ratio: 628 / 412;
+  overflow: hidden;
+}
+
+.home-work-art img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The bundled artwork uses four crops from the Figma source sheets. */
+.home-work-art img.work-crop {
+  position: absolute;
+  inset: -1.52% auto auto -0.71%;
+  max-inline-size: none;
+  inline-size: 254.7%;
+  block-size: 304.77%;
+  object-fit: fill;
+}
+
+.home-work-art img.work-elevate {
+  inset-inline-start: -104.86%;
+  inline-size: 258.4%;
+}
+
+.home-work-art img.work-urbanfit {
+  inset: -103.21% auto auto -102.7%;
+}
+
+.home-work-art img.work-sphere {
+  inset-block-start: -103.21%;
+}
+
+@media (max-width: 48rem) {
+  .home-work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.home-work-grid figure {
+  margin: 0;
+}
+
+.home-work-grid figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+  font-size: var(--text-lead);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-body);
+  overflow-wrap: anywhere;
 }

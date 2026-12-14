@@ -576,6 +576,25 @@ export interface Home {
       url?: string | null;
     };
   };
+  ourWork?: {
+    title?: string | null;
+    blurb?: string | null;
+    cta?: {
+      label?: string | null;
+      url?: string | null;
+    };
+    /**
+     * Leave this list empty to show the four default projects.
+     */
+    projects?:
+      | {
+          image: number | Media;
+          title: string;
+          year: number;
+          id?: string | null;
+        }[]
+      | null;
+  };
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -660,6 +679,26 @@ export interface HomeSelect<T extends boolean = true> {
           | {
               label?: T;
               url?: T;
+            };
+      };
+  ourWork?:
+    | T
+    | {
+        title?: T;
+        blurb?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        projects?:
+          | T
+          | {
+              image?: T;
+              title?: T;
+              year?: T;
+              id?: T;
             };
       };
   createdBy?: T;
